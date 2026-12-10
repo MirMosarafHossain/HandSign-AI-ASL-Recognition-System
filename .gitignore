@@ -1,0 +1,19 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.tmp
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Exclude the oversized archive (keep the original locally)
+/image_quality_audit.zip

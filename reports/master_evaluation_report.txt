@@ -1,0 +1,88 @@
+
+============================================================
+       HandSign AI – ASL Recognition System
+              MASTER MODEL EVALUATION REPORT
+============================================================
+
+Report Generated: 29-11-2026 18:05:15
+
+1. OVERALL MODEL PERFORMANCE
+------------------------------------------------------------
+Model: Best CNN Model
+Total ASL Classes: 24
+Total Validation Images: 960
+Correct Predictions: 813
+Incorrect Predictions: 147
+Validation Accuracy: 84.69%
+
+2. MODEL COMPARISON
+------------------------------------------------------------
+Original CNN Model Accuracy: 84.17%
+Best CNN Model Accuracy: 84.69%
+Accuracy Improvement: 0.52 percentage points
+
+3. CLASS-WISE PERFORMANCE
+------------------------------------------------------------
+Best Performing Class:
+Letter: F
+Accuracy: 97.22%
+
+Weakest Performing Class:
+Letter: V
+Accuracy: 71.74%
+
+4. CLASS-WISE ACCURACY DETAILS
+------------------------------------------------------------
+F: 97.22% (35/36)
+C: 96.88% (31/32)
+K: 94.34% (50/53)
+Q: 93.02% (40/43)
+N: 91.67% (33/36)
+D: 90.24% (37/41)
+L: 89.13% (41/46)
+M: 86.84% (33/38)
+O: 86.36% (38/44)
+R: 85.42% (41/48)
+S: 85.00% (34/40)
+P: 84.91% (45/53)
+B: 82.86% (29/35)
+H: 82.76% (24/29)
+E: 82.50% (33/40)
+G: 82.05% (32/39)
+Y: 81.58% (31/38)
+T: 81.08% (30/37)
+A: 80.56% (29/36)
+X: 78.38% (29/37)
+W: 77.78% (28/36)
+I: 74.42% (32/43)
+U: 73.53% (25/34)
+V: 71.74% (33/46)
+
+5. GENERATED EVALUATION FILES
+------------------------------------------------------------
+- confusion_matrix.csv
+- confusion_matrix_original.csv
+- best_model_confusion_matrix.png
+- normalized_confusion_matrix.png
+- class_wise_accuracy.png
+- class_wise_accuracy.csv
+- cnn_model_comparison.png
+- cnn_model_comparison.csv
+
+6. EVALUATION CONCLUSION
+------------------------------------------------------------
+The Best CNN Model achieved a validation accuracy of
+84.69% across 24 ASL alphabet classes.
+
+The model performs differently across individual classes.
+Further improvement should focus on classes with lower
+recognition accuracy.
+
+Note:
+Validation accuracy is measured on the current validation
+split. Independent testing is recommended to assess
+generalization on unseen images.
+
+============================================================
+                    END OF REPORT
+============================================================

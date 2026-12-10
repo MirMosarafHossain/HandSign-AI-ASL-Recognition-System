@@ -1,0 +1,37 @@
+HANDSIGN AI - COMPLETE DATASET AUDIT
+=============================================
+
+Dataset path: D:\Downloads\ASL_Sign_Language_Detection\data\asl_image_dataset
+Total classes: 24
+Total images: 4800
+
+CLASS-WISE IMAGE COUNT
+---------------------------------------------
+A: 200 images
+B: 200 images
+C: 200 images
+D: 200 images
+E: 200 images
+F: 200 images
+G: 200 images
+H: 200 images
+I: 200 images
+K: 200 images
+L: 200 images
+M: 200 images
+N: 200 images
+O: 200 images
+P: 200 images
+Q: 200 images
+R: 200 images
+S: 200 images
+T: 200 images
+U: 200 images
+V: 200 images
+W: 200 images
+X: 200 images
+Y: 200 images
+
+MISSING OR EMPTY CLASSES
+---------------------------------------------
+None
