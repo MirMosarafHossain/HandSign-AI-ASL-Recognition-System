@@ -1,4 +1,4 @@
-# ASL Sign Language Detection (Python)
+﻿# HandSign AI – ASL Recognition System
 
 A webcam-based ASL fingerspelling prototype using OpenCV, MediaPipe Hands and a Random Forest classifier.
 
@@ -21,7 +21,7 @@ pip install -r requirements.txt
 
 If `py -3.10` is unavailable, install Python 3.10/3.11 and retry.
 
-## Step 1 — Collect your own data
+## Step 1 â€” Collect your own data
 Run:
 ```bash
 python collect_data.py
@@ -29,19 +29,19 @@ python collect_data.py
 - Keep your hand fully visible, well-lit and against a plain background.
 - Press `A` through `Z` to choose the label currently being shown.
 - Press `S` to save one landmark sample for that label.
-- Collect at least 100–200 varied samples per static letter, across different distances/angles.
+- Collect at least 100â€“200 varied samples per static letter, across different distances/angles.
 - Press `Q` to quit.
 - For J and Z, do not collect them as ordinary static poses; they need motion-sequence support.
 
 The collector writes rows to `data/landmarks.csv`.
 
-## Step 2 — Train
+## Step 2 â€” Train
 ```bash
 python train_model.py
 ```
 This creates `models/asl_rf.joblib` and prints a held-out test report. Aim for strong per-class precision/recall, not just overall accuracy.
 
-## Step 3 — Run live recognition
+## Step 3 â€” Run live recognition
 ```bash
 python app.py
 ```
@@ -64,3 +64,5 @@ python app.py
 
 ## Limitations and next milestone
 This starter recognizes static handshapes. To recognize moving signs such as J/Z or vocabulary signs, capture sequences of 21 landmarks over time and train a sequence model. Real ASL translation also requires language-level context and non-manual features; adding a word list to a static alphabet model does not create full translation.
+Real-time American Sign Language (ASL) Aâ€“Z recognition system using Python, OpenCV, MediaPipe, and machine learning, with sentence formation and optional text-to-speech.
+
