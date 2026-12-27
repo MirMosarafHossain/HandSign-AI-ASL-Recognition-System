@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandSign AI — ASL Recognition System</title>
+  <title>HandSign AI â€” ASL Recognition System</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- MediaPipe Hands JS -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
@@ -51,13 +52,11 @@
   <header class="sticky top-0 z-40 border-b border-orange-200/60 bg-[#FDFBF7]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-extrabold text-sm text-white shadow-md shadow-orange-500/25">
-          HS
-        </div>
+        <img src="logo.png" alt="HandSign AI" class="w-9 h-9 rounded-xl object-cover shadow-md border border-orange-200/80" />
         <div>
           <span class="font-extrabold text-base sm:text-lg tracking-tight text-stone-900">HandSign <span class="text-orange-600">AI</span></span>
           <span class="hidden sm:inline-block ml-2 text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
-            ASL A–Z Prototype
+            ASL Aâ€“Z Prototype
           </span>
         </div>
       </div>
@@ -128,8 +127,8 @@
 
           <!-- HUD Overlay (Mirrors OpenCV putText) -->
           <div class="absolute top-3 left-3 space-y-1 text-[11px] font-mono bg-stone-950/70 backdrop-blur-sm px-3 py-2 rounded-lg border border-white/10 text-white pointer-events-none">
-            <div>Prediction: <span id="hud-pred" class="text-orange-300 font-bold">— (0%)</span></div>
-            <div>Stable: <span id="hud-stable" class="text-amber-300 font-bold">—</span></div>
+            <div>Prediction: <span id="hud-pred" class="text-orange-300 font-bold">â€” (0%)</span></div>
+            <div>Stable: <span id="hud-stable" class="text-amber-300 font-bold">â€”</span></div>
             <div>Mode: <span id="hud-mode" class="text-sky-300 font-bold">WAITING</span></div>
             <div>Motion Score: <span id="hud-motion" class="text-stone-200">0.0000</span></div>
             <div>Hands Detected: <span id="hud-hands" class="text-stone-200">0/2</span></div>
@@ -159,9 +158,9 @@
             <span>Current Sentence</span>
             <span id="word-count" class="text-orange-700 font-bold">0 words</span>
           </div>
-          <div id="sentence-display" class="text-lg font-mono font-bold text-stone-900 break-words min-h-[28px]">—</div>
+          <div id="sentence-display" class="text-lg font-mono font-bold text-stone-900 break-words min-h-[28px]">â€”</div>
           <div class="text-[11px] font-mono text-stone-500">
-            Formatted (TTS): <span id="sentence-formatted" class="text-orange-700 font-semibold">—</span>
+            Formatted (TTS): <span id="sentence-formatted" class="text-orange-700 font-semibold">â€”</span>
           </div>
         </div>
 
@@ -184,10 +183,10 @@
           </button>
         </div>
 
-        <!-- Quick A–Z Test Pad (to test SentenceManager & TTS without webcam) -->
+        <!-- Quick Aâ€“Z Test Pad (to test SentenceManager & TTS without webcam) -->
         <div class="space-y-2 pt-2 border-t border-orange-200/60">
           <div class="text-[10px] font-mono uppercase tracking-wider text-stone-500">
-            Interactive A–Z Letter Pad (Click any letter to test)
+            Interactive Aâ€“Z Letter Pad (Click any letter to test)
           </div>
           <div id="az-pad" class="grid grid-cols-7 gap-1.5"></div>
         </div>
@@ -201,7 +200,7 @@
   <main id="view-analysis" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
-        <h2 class="text-lg font-bold text-stone-900">24×24 Confusion Matrix Error Analysis</h2>
+        <h2 class="text-lg font-bold text-stone-900">24Ã—24 Confusion Matrix Error Analysis</h2>
         <p class="text-xs text-stone-500">
           Upload your <code class="font-mono text-orange-700">reports/confusion_matrix.csv</code> to run <code class="font-mono text-orange-700">analyze_error_percentage.py</code> &amp; <code class="font-mono text-orange-700">analyze_model_errors.py</code> directly in your browser.
         </p>
@@ -234,7 +233,7 @@
 
     <!-- Tables -->
     <div id="analysis-empty" class="glass-card rounded-2xl p-10 text-center text-sm text-stone-500 font-mono">
-      No CSV uploaded yet. Upload your real 24×24 <span class="text-orange-700 font-bold">confusion_matrix.csv</span> file to generate the report.
+      No CSV uploaded yet. Upload your real 24Ã—24 <span class="text-orange-700 font-bold">confusion_matrix.csv</span> file to generate the report.
     </div>
 
     <div id="analysis-results" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -246,7 +245,7 @@
 
       <!-- Top 15 Misclassifications -->
       <div class="glass-card rounded-2xl p-5 space-y-4">
-        <h3 class="text-sm font-bold text-stone-900">Top 15 Misclassifications (Actual → Predicted)</h3>
+        <h3 class="text-sm font-bold text-stone-900">Top 15 Misclassifications (Actual â†’ Predicted)</h3>
         <div id="top-errors-list" class="space-y-2 max-h-96 overflow-y-auto pr-1 text-xs font-mono"></div>
       </div>
     </div>
@@ -315,7 +314,7 @@
       }
     };
 
-    let currentStable = '—';
+    let currentStable = 'â€”';
     let cameraActive = false;
     let cameraInstance = null;
     let motionBuffer = [];
@@ -330,17 +329,17 @@
     function updateSentenceUI() {
       const raw = sm.getText();
       const fmt = sm.getFormattedSentence();
-      document.getElementById('sentence-display').textContent = raw || '—';
-      document.getElementById('sentence-formatted').textContent = fmt || '—';
+      document.getElementById('sentence-display').textContent = raw || 'â€”';
+      document.getElementById('sentence-formatted').textContent = fmt || 'â€”';
       document.getElementById('word-count').textContent = `${sm.getWordCount()} words`;
     }
 
     function addStableLetter() {
-      if (currentStable !== '—' && sm.addLetter(currentStable)) {
+      if (currentStable !== 'â€”' && sm.addLetter(currentStable)) {
         updateSentenceUI();
         showToast(`Added: ${currentStable}`);
       } else {
-        showToast('No stable letter yet — use the A–Z pad below or show a hand.');
+        showToast('No stable letter yet â€” use the Aâ€“Z pad below or show a hand.');
       }
     }
 
@@ -377,7 +376,7 @@
       }
     }
 
-    // Build A–Z Test Pad
+    // Build Aâ€“Z Test Pad
     function initAZPad() {
       const pad = document.getElementById('az-pad');
       for (let i = 65; i <= 90; i++) {
@@ -554,7 +553,7 @@
             .split(/\r?\n/)
             .map((r) => r.split(',').map((v) => Number(v.trim())));
           if (rows.length !== 24 || rows[0].length !== 24) {
-            showToast('Confusion matrix must be 24×24.');
+            showToast('Confusion matrix must be 24Ã—24.');
             return;
           }
           renderErrorAnalysis(rows);
@@ -586,7 +585,7 @@
 
         for (let j = 0; j < 24; j++) {
           if (i !== j && cm[i][j] > 0) {
-            errors.push({ pair: `${STATIC_CLASSES[i]} → ${STATIC_CLASSES[j]}`, count: cm[i][j] });
+            errors.push({ pair: `${STATIC_CLASSES[i]} â†’ ${STATIC_CLASSES[j]}`, count: cm[i][j] });
           }
         }
       }
